@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 專屬你的神秘日子 🌟</title>
+    <style>
+        /* 浪漫極光星空背景 */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'PingFang HK', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at 50% 80%, #2e114d 0%, #150d2a 50%, #070913 100%);
+            overflow: hidden;
+            color: #ffffff;
+            position: relative;
+        }
+
+        /* 浪漫星雲微光層 */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 105, 180, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.2) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 基礎星星漂浮層 */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.3) 1.5px, transparent 40px),
+                radial-gradient(#ffccff, rgba(255,204,255,.2) 1px, transparent 30px);
+            background-size: 450px 450px, 350px 350px;
+            animation: starsMove 120s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes starsMove {
+            from { background-position: 0 0, 40px 60px; }
+            to { background-position: 450px 900px, 40px 760px; }
+        }
+
+        /* 🌟 重點更新：專屬萌貓圖標與雪花飄落背景層 ❄️ */
+        .cat-snow-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.25; /* 淡淡的作爲背景，不搶主體視覺 */
+        }
+
+        .cat-snow-layer::before, .cat-snow-layer::after {
+            content: "🐱 ❄️ 🐾 ✨ ❄️ 🐱 ✨ 🐾 ❄️ 🐱 🐾 ❄️ ✨";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            font-size: 26px;
+            letter-spacing: 50px;
+            line-height: 100px;
+            color: rgba(255, 240, 245, 0.9);
+            text-shadow: 0 0 10px rgba(255, 192, 203, 0.5);
+            top: -50%;
+            left: -50%;
+        }
+
+        /* 模擬雪花跟主子從天空緩緩飄落、斜斜落下的浪漫感 */
+        .cat-snow-layer::before {
+            animation: snowFall 25s linear infinite;
+        }
+
+        .cat-snow-layer::after {
+            content: "❄️ 🐱 ✨ 🐾 ❄️ 🐱 🐾 ❄️ ✨ 🐱 ❄️ 🐾 ✨";
+            animation: snowFall 35s linear infinite reverse;
+            animation-delay: -5s;
+        }
+
+        @keyframes snowFall {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(80px, 150px) rotate(5deg); }
+        }
+
+        /* 呼吸閃爍星星 */
+        .twinkle-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .twinkle-stars::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0) 2px);
+            background-size: 300px 300px;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+        }
+
+        /* 互動卡片面版 */
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 192, 203, 0.2);
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(46, 17, 77, 0.4);
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            box-sizing: border-box;
+            z-index: 10;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 192, 203, 0.6);
+            letter-spacing: 1px;
+            color: #fff0f5;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        /* 倒計時數字樣式 */
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #countdown {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffe4e1;
+            text-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
+            letter-spacing: 1px;
+        }
+
+        /* 輸入框樣式 */
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 14px 20px;
+            margin: 15px 0 10px 0;
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 192, 203, 0.25);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffb6c1;
+            box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* 按鈕樣式 */
+        button {
+            background: linear-gradient(45deg, #a18cd1 0%, #fbc2eb 100%);
+            border: none;
+            color: #4a306d;
+            padding: 14px 30px;
+            font-size: 1.05rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(251, 194, 235, 0.4);
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(251, 194, 235, 0.7);
+            background: linear-gradient(45deg, #b19cd9 0%, #fcd2f0 100%);
+        }
+
+        /* 任務三雙按鈕排版 */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-group button {
+            margin-top: 0;
+            flex: 1;
+        }
+
+        .btn-hint {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #632a4a;
+            box-shadow: 0 4px 20px rgba(255, 154, 158, 0.3);
+        }
+        .btn-hint:hover {
+            box-shadow: 0 6px 25px rgba(255, 154, 158, 0.6);
+        }
+
+        /* 提示盒子 */
+        .hint-box {
+            background: rgba(255, 240, 245, 0.08);
+            border: 1px dashed rgba(255, 182, 193, 0.5);
+            border-radius: 15px;
+            padding: 12px;
+            margin-top: 15px;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #fff0f5;
+        }
+
+        .hint-item {
+            margin: 5px 0;
+            padding-left: 5px;
+            border-left: 3px solid #ffb6c1;
+        }
+
+        /* 底部細字備註 */
+        .note-text {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* 錯誤提示 */
+        .error-msg {
+            color: #ffa3a3;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            min-height: 20px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .final-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #fff5f5;
+        }
+
+        /* ================= 魔法效果 CSS ================= */
+        .magic-wand {
+            position: fixed;
+            top: 50%;
+            left: -100px;
+            font-size: 50px;
+            z-index: 999;
+            pointer-events: none;
+            transform: translateY(-50%) rotate(-45deg);
+            display: none;
+        }
+
+        @keyframes wandSweep {
+            0% { left: -100px; transform: translateY(-50%) rotate(-45deg); }
+            50% { transform: translateY(-40%) rotate(-20deg); }
+            100% { left: 110%; transform: translateY(-50%) rotate(-60deg); }
+        }
+
+        .sparkle {
+            position: fixed;
+            color: #fff0f5;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 998;
+            opacity: 0;
+            animation: sparkleFade 1s forwards;
+            text-shadow: 0 0 8px rgba(255, 192, 203, 0.8);
+        }
+
+        @keyframes sparkleFade {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="cat-snow-layer"></div> <div class="twinkle-stars"></div>
+
+    <div id="wand" class="magic-wand">🪄</div>
+
+    <div id="card-start" class="card">
+        <h2>⏳ 倒計時 ⏳</h2>
+        <p>距離 5 月 25 日仲有：</p>
+        <div class="countdown-container">
+            <div id="countdown">計算中...</div>
+        </div>
+        <p style="margin-top:25px; font-weight: bold; color: #ffc2eb; text-shadow: 0 0 5px rgba(255,255,255,0.3);">
+            你預備好經歷呢個咁特別嘅日子嗎？✨
+        </p>
+        <button onclick="playMagicEffect('card-start', 'card1')">我準備好了！撳我開始 ➔</button>
+    </div>
+
+    <div id="card1" class="card hidden">
+        <h2>✨ 第一關 ✨</h2>
+        <p>請輸入你收到嘅禮物：</p>
+        <input type="text" id="ans1" placeholder="請輸入禮物名稱..." autocomplete="off">
+        <button onclick="checkQ1()">下一步 ➔</button>
+        <div id="error1" class="error-msg">答案唔啱喎，再諗下？🤔</div>
+    </div>
+
+    <div id="card2" class="card hidden">
+        <h2>✨ 第二關 ✨</h2>
+        <p>請估下第二份嘅禮物係咩？🎁</p>
+        <input type="text" id="ans2" placeholder="發揮你嘅想像力..." autocomplete="off">
+        <button onclick="submitQ2()">送出答案 ➔</button>
+    </div>
+
+    <div id="card3" class="card hidden">
+        <h2>🎉 恭喜解鎖！ 🎉</h2>
+        <p class="final-text">
+            哈哈，你估嘅答案係：<br>
+            <span id="user-guess" style="color: #ff9ff3; font-weight: bold; font-size: 1.4rem; text-shadow: 0 0 5px rgba(255,159,243,0.5);"></span> 💡
+        </p>
+        <p class="final-text">究竟係咪呢？答案即將揭曉... ❤️</p>
+        <button onclick="playMagicEffect('card3', 'card-task3')">完成任務 ➔</button>
+    </div>
+
+    <div id="card-task3" class="card hidden">
+        <h2>🏰 任務三 🏰</h2>
+        <p style="color: #ffb6c1; font-weight: bold; letter-spacing: 1px; text-shadow: 0 0 5px rgba(255,182,193,0.3);">尋尋覓覓：明天的目的地</p>
+        <p>請輸入終極目的地：</p>
+        <input type="text" id="ans3" placeholder="請輸入目的地..." autocomplete="off">
+        
+        <div class="btn-group">
+            <button class="btn-hint" onclick="triggerHint()">💡 提示</button>
+            <button onclick="checkQ3()">🚀 提交答案</button>
+        </div>
+
+        <div id="hint-container" class="hint-box hidden">
+            <strong style="color: #ffb6c1;">已解鎖提示：</strong>
+            <div id="hint-list"></div>
+        </div>
+
+        <div id="error3" class="error-msg">目的地好似唔喺呢度波，再估下！🌍</div>
+        <p class="note-text">（㩒提示前請先得到男朋友允許 ⚠️）</p>
+    </div>
+
+    <div id="card-victory" class="card hidden">
+        <h2>✨ ✨ MISSION ACCOMPLISHED ✨ ✨</h2>
+        <p style="font-size: 3.5rem; margin: 10px 0;">🏰🎆</p>
+        <p class="final-text" style="color: #ffb6c1; font-weight: bold; font-size: 1.3rem; text-shadow: 0 0 10px rgba(255,182,193,0.5);">明天，我哋迪士尼見！</p>
+        <p class="final-text">準備好同我一齊進入魔幻世界未？❤️</p>
+    </div>
+
+    <script>
+        // ================= 倒計時功能 =================
+        function updateCountdown() {
+            var now = new Date();
+            var currentYear = now.getFullYear();
+            var targetDate = new Date(currentYear, 4, 25, 0, 0, 0); 
+
+            if (now > targetDate) {
+                targetDate = new Date(currentYear + 1, 4, 25, 0, 0, 0);
+            }
+
+            var diff = targetDate - now;
+            var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((diff % (1000 * 60 )) / 1000);
+
+            if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+                document.getElementById("countdown").innerText = "✨ 就是今天了！ ✨";
+            } else {
+                document.getElementById("countdown").innerText = days + "天 " + hours + "小時 " + minutes + "分鐘 " + seconds + "秒";
+            }
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+
+        // ================= 魔法棒轉場 Effect =================
+        function playMagicEffect(fromCardId, toCardId) {
+            var wand = document.getElementById("wand");
+            wand.style.display = "block";
+            wand.style.animation = "none"; 
+            void wand.offsetWidth; 
+            wand.style.animation = "wandSweep 1.5s ease-in-out forwards";
+
+            var sparkleInterval = setInterval(createSparkle, 30);
+
+            setTimeout(function() {
+                clearInterval(sparkleInterval);
+                wand.style.display = "none";
+                
+                document.getElementById(fromCardId).classList.add("hidden");
+                document.getElementById(toCardId).classList.remove("hidden");
+            }, 1500);
+        }
+
+        function createSparkle() {
+            var sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+            var shapes = ["✨", "⭐", "🌟", "🌸", "🐾"]; /* 特效也混入小腳印 */
+            sparkle.innerText = shapes[Math.floor(Math.random() * shapes.length)];
+            sparkle.style.left = Math.random() * window.innerWidth + "px";
+            sparkle.style.top = (Math.random() * (window.innerHeight * 0.6) + (window.innerHeight * 0.2)) + "px";
+            
+            var moveX = (Math.random() - 0.5) * 200 + "px";
+            var moveY = (Math.random() - 0.5) * 200 + "px";
+            sparkle.style.setProperty('--x', moveX);
+            sparkle.style.setProperty('--y', moveY);
+            
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+
+        // ================= 答題邏輯 =================
+        function checkQ1() {
+            var answer1 = document.getElementById("ans1").value.trim();
+            var errorMsg = document.getElementById("error1");
+
+            if (answer1.toLowerCase() === "ipad") {
+                document.getElementById("card1").classList.add("hidden");
+                document.getElementById("card2").classList.remove("hidden");
+            } else {
+                errorMsg.style.opacity = "1";
+                document.getElementById("ans1").style.border = "1px solid #ffa3a3";
+                setTimeout(() => {
+                    document.getElementById("ans1").style.border = "1px solid rgba(255, 192, 203, 0.25)";
+                }, 1000);
+            }
+        }
+
+        function submitQ2() {
+            var answer2 = document.getElementById("ans2").value.trim();
+            if (answer2 === "") {
+                alert("隨便估一個啦！邊有得留空㗎 😜");
+                return;
+            }
+            document.getElementById("user-guess").innerText = "「" + answer2 + "」";
+            document.getElementById("card2").classList.add("hidden");
+            document.getElementById("card3").classList.remove("hidden");
+        }
+
+
+        // ================= 任務三：提示與終極密碼邏輯 =================
+        var currentHintLevel = 0;
+        var hints = [
+            "1. 你曾經講過的地方 🗺️",
+            "2. FKUPGANCPF (試下將英文字母全部推前2個？例如 C->A, D->B...) 🧩",
+            "3. 魔法書房 🪄📖"
+        ];
+        var passwords = ["I", "Love", "U"];
+
+        function triggerHint() {
+            if (currentHintLevel >= 3) {
+                alert("傻瓜，三個提示已經畀晒你啦！再諗唔到就要錫男朋友啖先得啦 😘");
+                return;
+            }
+
+            var isAllowed = confirm("⚠️ 警告：㩒提示前，請確保你已經親口詢問並得到男朋友允許！\n\n你真係得到允許喇咩？");
+            
+            if (!isAllowed) {
+                alert("哼！未得到允許唔准睇！衰人 😜");
+                return;
+            }
+
+            var requiredPass = passwords[currentHintLevel];
+            var userPass = prompt("請向男朋友索取第 " + (currentHintLevel + 1) + " 個提示嘅解鎖密碼：");
+
+            if (userPass === null) return; 
+
+            if (userPass.trim() === requiredPass) {
+                var container = document.getElementById("hint-container");
+                var list = document.getElementById("hint-list");
+                
+                container.classList.remove("hidden");
+                
+                var newHint = document.createElement("div");
+                newHint.classList.add("hint-item");
+                newHint.innerText = hints[currentHintLevel];
+                list.appendChild(newHint);
+                
+                currentHintLevel++;
+                alert("🔓 密碼正確！第 " + currentHintLevel + " 個提示已成功解鎖！");
+            } else {
+                alert("❌ 密碼不正確！係咪未滿足男朋友嘅要求啊？再去問過啦！");
+            }
+        }
+
+        function checkQ3() {
+            var answer3 = document.getElementById("ans3").value.trim().toLowerCase();
+            var errorMsg = document.getElementById("error3");
+
+            if (answer3 === "disneyland") {
+                playMagicEffect("card-task3", "card-victory");
+            } else {
+                errorMsg.style.opacity = "1";
+                document.getElementById("ans3").style.border = "1px solid #ffa3a3";
+                setTimeout(() => {
+                    document.getElementById("ans3").style.border = "1px solid rgba(255, 192, 203, 0.25)";
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
